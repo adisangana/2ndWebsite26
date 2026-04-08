@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteCast</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>QuotesForAll</h1>
+        <p class="tagline">A quote that fits your day.</p>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a href="#start">Start</a>
+        <a href="#weather">Weather</a>
+        <a href="#quote">Quote</a>
+        <a href="#saved">Saved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div class="hero-copy">
+        <h2>Get a quote based on where you are and how you feel.</h2>
+        <p>
+          Get a free quote based off your weather, location, and current mood!
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <p class="mini-label">Example</p>
+        <p class="hero-example">
+          “It’s rainy and you feel overwhelmed → here’s something about simplicity.”
+        </p>
+      </div>
+    </section>
+
+    <section id="start" class="panel">
+      <h2>Start your quote</h2>
+      <p>
+        Use your location for live weather, or enter a city manually if location access is denied.
+      </p>
+
+      <div class="controls-grid">
+        <div class="control-card">
+          <h3>Use my location</h3>
+          <button id="locationBtn" type="button">Use My Location</button>
+        </div>
+
+        <div class="control-card">
+          <h3>Manual city fallback</h3>
+          <form id="cityForm" class="city-form">
+            <label for="cityInput">City</label>
+            <input
+              id="cityInput"
+              name="city"
+              type="text"
+              placeholder="e.g. St. Louis"
+              required
+            />
+            <button type="submit">Use City</button>
+          </form>
+        </div>
+
+        <div class="control-card">
+          <h3>Choose your mood</h3>
+          <label for="moodSelect">Mood</label>
+          <select id="moodSelect" name="mood">
+            <option value="focused">Focused</option>
+            <option value="overwhelmed">Overwhelmed</option>
+            <option value="inspired">Inspired</option>
+            <option value="calm">Calm</option>
+            <option value="curious">Curious</option>
+          </select>
+          <p class="help-text">Saved automatically for next time.</p>
+        </div>
+      </div>
+
+      <div id="status" class="status" aria-live="polite">
+        Choose a location to get started.
+      </div>
+    </section>
+
+    <section id="weather" class="panel">
+      <h2>Today’s weather</h2>
+      <div id="weatherCard" class="info-card empty-state">
+        Weather details will appear here.
+      </div>
+    </section>
+
+    <section id="quote" class="panel">
+      <h2>Your quote</h2>
+      <div id="quoteCard" class="info-card empty-state">
+        Your quote will appear here after weather loads.
+      </div>
+    </section>
+
+    <section id="saved" class="panel">
+      <h2>Saved favorite</h2>
+      <div id="savedCard" class="info-card empty-state">
+        Save a quote and it will appear here.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>QuotesForAll</p>
+    <p>Uses Geolocation, LocalStorage, Weather API, and Quotes API.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
